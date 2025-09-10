@@ -33,6 +33,17 @@ function send_newsletter_now_all($newsletter_id, $conn, $BASE_URL) {
         'quote_of_the_day'    => "Quote of the Day",
     ];
 
+    // pastel colors for each section
+    $section_colors = [
+        'this_weeks_insights' => '#e3f2fd', // light blue
+        'quick_bytes'         => '#fce4ec', // light pink
+        'ai_tip'              => '#e8f5e9', // light green
+        'toolbox'             => '#fff3e0', // light orange
+        'market_news'         => '#ede7f6', // light purple
+        'wellnessbyte'        => '#f9fbe7', // light yellow-green
+        'quote_of_the_day'    => '#f1f8e9', // light mint
+    ];
+
     // Prepare hero + video (top-level fields)
     $hero = $nl['image'] ? "<img src='".htmlspecialchars($nl['image'])."' style='width:100%;border-radius:10px;margin:12px 0' alt='Hero'>" : "";
 
@@ -76,17 +87,25 @@ function send_newsletter_now_all($newsletter_id, $conn, $BASE_URL) {
             $sec = $multi[$key];
             $sec_label = $sec['label'] ?? $label;
             $content_html = $sec['content'] ?? '';
-            // append section
-            $html_body .= "<h3 style='color:#2b2b2b;margin-top:14px;margin-bottom:6px;font-size:18px'>".htmlspecialchars($sec_label)."</h3>";
-            $html_body .= "<div style='color:#333;line-height:1.6;font-size:14px'>".$content_html."</div>";
+
+            // section background color
+            $bg = $section_colors[$key] ?? '#ffffff';
+
+            // section card
+            $html_body .= "
+            <div style='background:{$bg};padding:16px;border-radius:10px;margin:18px 0'>
+                <h3 style='color:#2b2b2b;margin-top:0;margin-bottom:8px;font-size:18px'>".htmlspecialchars($sec_label)."</h3>
+                <div style='color:#333;line-height:1.6;font-size:14px'>".$content_html."</div>";
 
             if (!empty($sec['post_url'])) {
                 $purl = htmlspecialchars($sec['post_url']);
-                $html_body .= "<div style='text-align:center;margin:12px 0'>
-                    <a href='{$purl}' style='background:#fd5402;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;display:inline-block;'>Read more</a>
+                $html_body .= "<div style='text-align:center;margin:14px 0'>
+                    <a href='{$purl}' style='background:#fd5402;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block;'>Read more</a>
                   </div>";
             }
-            $html_body .= "<hr style='margin:18px 0;border:none;border-top:1px solid #eee'>";
+
+            $html_body .= "</div>"; // close card
+
             // alt text
             $plain = trim(strip_tags($content_html));
             $alt_section = $sec_label . "\n" . $plain;
@@ -118,8 +137,7 @@ function send_newsletter_now_all($newsletter_id, $conn, $BASE_URL) {
     // prepare insert log statement (newsletter_id will be NULL to avoid FK with newsletter_master)
     $lg = $conn->prepare("INSERT INTO newsletter_logs (newsletter_id, subscriber_email, status, error_msg, sent_at) VALUES (NULL, ?, ?, ?, NOW())");
     if (!$lg) {
-        // can't prepare logs -> continue but still attempt sends
-        $lg = null;
+        $lg = null; // continue sending even if logs fail
     }
 
     while ($s = $subs->fetch_assoc()) {
@@ -141,8 +159,8 @@ function send_newsletter_now_all($newsletter_id, $conn, $BASE_URL) {
             $lg->bind_param("sss", $email, $status, $err);
             $lg->execute();
         }
-        // small throttle
-        usleep(120000);
+
+        usleep(120000); // small throttle
     }
 
     // update newsletter_master_all status

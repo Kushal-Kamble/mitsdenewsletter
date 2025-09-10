@@ -86,7 +86,7 @@
   <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h3 class="m-0">📰 Create Newsletter</h3>
-      <a href="newsletters.php" class="btn btn-outline-secondary"><i class="bi bi-list-ul"></i> All Newsletters</a>
+      <a href="newsletters.php" class="btn text-white" style="background:#fd5402;"><i class="bi bi-list-ul"></i> All Newsletters</a>
     </div>
 
     <?= $msg ?>
@@ -151,7 +151,7 @@
           </div>
 
           <div class="text-end mt-4">
-            <button class="btn btn-primary px-4"><i class="bi bi-send"></i> Send</button>
+            <button class="btn text-white"  style="background:#fd5402;"><i class="bi bi-send"></i> Send</button>
           </div>
         </form>
       </div>

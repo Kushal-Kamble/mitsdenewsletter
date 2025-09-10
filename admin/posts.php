@@ -29,7 +29,7 @@ $result = $conn->query($sql);
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="fw-bold">📋 Posts List</h2>
-            <a href="post_add.php" class="btn btn-primary">➕ Add New Post</a>
+            <a href="post_add.php" class="btn text-white" style="background:#fd5402;"><i class="bi bi-plus-circle-fill"></i>  Add New Post</a>
         </div>
 
         <table class="table table-striped table-bordered align-middle shadow-sm">

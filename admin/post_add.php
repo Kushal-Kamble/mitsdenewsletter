@@ -100,8 +100,8 @@ $categories = mysqli_query($conn, "SELECT id, name FROM categories ORDER BY name
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Save Post</button>
-        <a href="posts.php" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn text-white" style="background:#fd5402;"><i class="bi bi-bookmark-fill"></i> Save Post</button>
+        <a href="posts.php" class="btn btn-secondary"><i class="bi bi-x-square-fill"></i> Cancel</a>
     </form>
 </div>
 </div>

@@ -1,4 +1,4 @@
-<?php
+<?php 
 // admin/newsletter_add_all.php
 session_start();
 if (empty($_SESSION['admin_logged_in'])) {
@@ -166,7 +166,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </div>
 
           <!-- Sections -->
-          <?php foreach ($sections_def as $slug => $label): ?>
+          <?php foreach ($sections_def as $slug => $label): 
+            $selected_category = $_POST['sections'][$slug]['category_id'] ?? ''; ?>
             <div class="card section-card shadow-sm p-3">
               <div class="section-header mb-2">
                 <div>
@@ -184,7 +185,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                   <select name="sections[<?= $slug ?>][category_id]" class="form-select section-category" data-section="<?= $slug ?>">
                     <option value="">— Select —</option>
                     <?php foreach ($categories as $c): ?>
-                      <option value="<?= (int)$c['id'] ?>"><?= htmlspecialchars($c['name']) ?></option>
+                      <option value="<?= (int)$c['id'] ?>" <?= ($selected_category == $c['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($c['name']) ?>
+                      </option>
                     <?php endforeach; ?>
                   </select>
                 </div>
@@ -258,7 +261,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     data.forEach(sc => {
       const opt = document.createElement('option');
       opt.value = sc.name;
-      opt.textContent = sc.name + (sc.is_used == 1 ? " (✅ Used)" : "");
+      let text = sc.name;
+      if (sc.is_used == 1) text += " (✅ Used)";
+      if (sc.is_new == 1) text += " (🆕 New)";
+      if (sc.created_at) text += " ("+sc.created_at+")";
+      opt.textContent = text;
       if (sc.is_used == 1) opt.disabled = true;
       subSel.appendChild(opt);
     });
@@ -273,7 +280,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     data.forEach(p => {
       const opt = document.createElement('option');
       opt.value = p.id;
-      opt.textContent = p.title + (p.is_used == 1 ? " (✅ Used)" : "");
+      let text = p.title;
+      if (p.is_used == 1) text += " (✅ Used)";
+      if (p.is_new == 1) text += " (🆕 New)";
+      if (p.created_at) text += " ("+p.created_at+")";
+      opt.textContent = text;
       if (p.is_used == 1) opt.disabled = true;
       postSel.appendChild(opt);
     });

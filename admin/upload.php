@@ -3,7 +3,7 @@ header('Content-Type: application/json'); // 👈 ye add karna important hai
 
 // Uploads folder ka path
 $uploadDir = __DIR__ . '/uploads/';
-$uploadUrl = 'http://localhost/newsletter-project-vishal/admin/uploads/';
+$uploadUrl = 'http://localhost/mitsdenewsletter/admin/uploads/';
 
 // Agar folder exist nahi karta to create karo
 if (!is_dir($uploadDir)) {

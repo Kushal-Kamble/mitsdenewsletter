@@ -175,6 +175,12 @@ $adminName = $_SESSION['admin_name'] ?? ($_SESSION['admin_username'] ?? 'Admin')
   border-left: 4px solid #f5945c;
 }
 
+/* CKEditor insecure warning ko hide karna */
+.cke_notifications_area {
+    display: none !important;
+}
+
+
   </style>
 </head>
 <body>
